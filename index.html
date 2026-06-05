@@ -3,17 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hukamaa - حكماء</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="description" content="تطبيق حكماء للرعاية الصحية - منصة تفاعلية لتسجيل الدخول والتحقق الآمن">
+    <meta name="theme-color" content="#1a4d3e">
+    <title>Hukamaa - حكماء | تطبيق الرعاية الصحية</title>
+    <link rel="stylesheet" href="./css/style.css">
     <!-- استيراد خط Inter و Cairo للعربية -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Hukamaa - حكماء">
+    <meta property="og:description" content="تطبيق حكماء للرعاية الصحية - منصة تفاعلية">
+    <meta property="og:type" content="website">
 </head>
 <body>
     <div class="app-container">
         <!-- شاشة البداية / Splash Screen -->
         <section id="splash-screen" class="screen active">
             <div class="splash-content">
-                <img src="assets/images/logo.png" alt="Hukamaa Logo" class="logo-splash">
+                <img src="./assets/images/logo.png" alt="Hukamaa Logo" class="logo-splash">
                 <div class="loader"></div>
             </div>
         </section>
@@ -21,7 +27,7 @@
         <!-- شاشة تسجيل الدخول / Login Screen -->
         <section id="login-screen" class="screen">
             <div class="header">
-                <img src="assets/images/logo-small.png" alt="Hukamaa" class="logo-header">
+                <img src="./assets/images/logo-small.png" alt="Hukamaa" class="logo-header">
             </div>
             <div class="content">
                 <h1>تسجيل الدخول</h1>
@@ -42,7 +48,7 @@
                 </form>
                 <div class="divider">أو</div>
                 <button class="btn-google" id="google-login-btn">
-                    <img src="assets/icons/google.svg" alt="Google">
+                    <img src="./assets/icons/google.svg" alt="Google">
                     الدخول بواسطة جوجل
                 </button>
                 <div class="footer-link">
@@ -54,10 +60,10 @@
         <!-- شاشة استعادة كلمة المرور / Forgot Password -->
         <section id="forgot-password-screen" class="screen">
             <div class="back-btn" id="back-to-login">
-                <img src="assets/icons/back.svg" alt="Back">
+                <img src="./assets/icons/back.svg" alt="Back">
             </div>
             <div class="content">
-                <img src="assets/images/logo-small.png" alt="Hukamaa" class="logo-mid">
+                <img src="./assets/images/logo-small.png" alt="Hukamaa" class="logo-mid">
                 <h2>هل نسيت كلمة المرور؟</h2>
                 <p>أدخل البريد الإلكتروني لإرسال رمز التأكيد</p>
                 <form id="forgot-form">
@@ -73,10 +79,10 @@
         <!-- شاشة التحقق / Verification Screen -->
         <section id="verify-screen" class="screen">
             <div class="back-btn" id="back-to-forgot">
-                <img src="assets/icons/back.svg" alt="Back">
+                <img src="./assets/icons/back.svg" alt="Back">
             </div>
             <div class="content">
-                <img src="assets/images/logo-small.png" alt="Hukamaa" class="logo-mid">
+                <img src="./assets/images/logo-small.png" alt="Hukamaa" class="logo-mid">
                 <h2>تحقق من بريدك الإلكتروني</h2>
                 <p>تحقق من صندوق الوارد وأدخل الرمز المكون من 6 أرقام لتغيير كلمة المرور</p>
                 <div class="otp-container">
@@ -97,10 +103,10 @@
         <!-- شاشة تعيين كلمة مرور جديدة / New Password Screen -->
         <section id="new-password-screen" class="screen">
             <div class="back-btn" id="back-to-verify">
-                <img src="assets/icons/back.svg" alt="Back">
+                <img src="./assets/icons/back.svg" alt="Back">
             </div>
             <div class="content">
-                <img src="assets/images/logo-small.png" alt="Hukamaa" class="logo-mid">
+                <img src="./assets/images/logo-small.png" alt="Hukamaa" class="logo-mid">
                 <h2>ادخل كلمة المرور الجديدة</h2>
                 <form id="new-password-form">
                     <div class="input-group">
@@ -117,6 +123,6 @@
         </section>
     </div>
 
-    <script src="js/script.js"></script>
+    <script src="./js/script.js"></script>
 </body>
 </html>
