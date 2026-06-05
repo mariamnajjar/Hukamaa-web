@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hukamaa - حكماء</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- استيراد خط Inter و Cairo للعربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- شاشة البداية / Splash Screen -->
+        <section id="splash-screen" class="screen active">
+            <div class="splash-content">
+                <img src="assets/images/logo.png" alt="Hukamaa Logo" class="logo-splash">
+                <div class="loader"></div>
+            </div>
+        </section>
+
+        <!-- شاشة تسجيل الدخول / Login Screen -->
+        <section id="login-screen" class="screen">
+            <div class="header">
+                <img src="assets/images/logo-small.png" alt="Hukamaa" class="logo-header">
+            </div>
+            <div class="content">
+                <h1>تسجيل الدخول</h1>
+                <p>أهلاً بك مجدداً في حكماء</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" placeholder="example@mail.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">كلمة المرور</label>
+                        <input type="password" id="password" placeholder="********" required>
+                    </div>
+                    <div class="forgot-password">
+                        <a href="#" id="goto-forgot">هل نسيت كلمة المرور؟</a>
+                    </div>
+                    <button type="submit" class="btn-primary">دخول</button>
+                </form>
+                <div class="divider">أو</div>
+                <button class="btn-google" id="google-login-btn">
+                    <img src="assets/icons/google.svg" alt="Google">
+                    الدخول بواسطة جوجل
+                </button>
+                <div class="footer-link">
+                    ليس لديك حساب؟ <a href="#" id="signup-link">إنشاء حساب جديد</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- شاشة استعادة كلمة المرور / Forgot Password -->
+        <section id="forgot-password-screen" class="screen">
+            <div class="back-btn" id="back-to-login">
+                <img src="assets/icons/back.svg" alt="Back">
+            </div>
+            <div class="content">
+                <img src="assets/images/logo-small.png" alt="Hukamaa" class="logo-mid">
+                <h2>هل نسيت كلمة المرور؟</h2>
+                <p>أدخل البريد الإلكتروني لإرسال رمز التأكيد</p>
+                <form id="forgot-form">
+                    <div class="input-group">
+                        <label for="forgot-email">البريد الإلكتروني</label>
+                        <input type="email" id="forgot-email" placeholder="example@mail.com" required>
+                    </div>
+                    <button type="submit" class="btn-primary">تأكيد</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- شاشة التحقق / Verification Screen -->
+        <section id="verify-screen" class="screen">
+            <div class="back-btn" id="back-to-forgot">
+                <img src="assets/icons/back.svg" alt="Back">
+            </div>
+            <div class="content">
+                <img src="assets/images/logo-small.png" alt="Hukamaa" class="logo-mid">
+                <h2>تحقق من بريدك الإلكتروني</h2>
+                <p>تحقق من صندوق الوارد وأدخل الرمز المكون من 6 أرقام لتغيير كلمة المرور</p>
+                <div class="otp-container">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                    <input type="text" maxlength="1" class="otp-input">
+                </div>
+                <button class="btn-primary" id="verify-btn">تأكيد</button>
+                <div class="resend-code">
+                    لم يصلك الرمز؟ <a href="#" id="resend-code">إعادة إرسال</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- شاشة تعيين كلمة مرور جديدة / New Password Screen -->
+        <section id="new-password-screen" class="screen">
+            <div class="back-btn" id="back-to-verify">
+                <img src="assets/icons/back.svg" alt="Back">
+            </div>
+            <div class="content">
+                <img src="assets/images/logo-small.png" alt="Hukamaa" class="logo-mid">
+                <h2>ادخل كلمة المرور الجديدة</h2>
+                <form id="new-password-form">
+                    <div class="input-group">
+                        <label for="new-pass">كلمة المرور الجديدة</label>
+                        <input type="password" id="new-pass" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="confirm-pass">أعد كلمة المرور</label>
+                        <input type="password" id="confirm-pass" required>
+                    </div>
+                    <button type="submit" class="btn-primary">حفظ</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

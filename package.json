@@ -1,0 +1,13 @@
+{
+  "name": "hukamaa-web",
+  "version": "1.0.0",
+  "description": "Hukamaa Web Front-End Application",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": ["hukamaa", "healthcare", "web"],
+  "author": "Manus AI",
+  "license": "MIT"
+}

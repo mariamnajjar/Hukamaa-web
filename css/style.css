@@ -1,0 +1,348 @@
+:root {
+    /* الألوان المستخرجة من التصميم */
+    --primary-color: #1a4d3e; /* اللون الأخضر الداكن الأساسي */
+    --secondary-color: #ffffff;
+    --text-color: #333333;
+    --gray-light: #f0f0f0;
+    --gray-medium: #e5e5e5;
+    --accent-color: #4285f4;
+    --error-color: #ea4335;
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', 'Inter', sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 450px; /* محاكاة عرض شاشة الهاتف */
+    box-sizing: border-box;
+    height: 100vh;
+    background: white;
+    position: relative;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    margin: auto; /* لتوسيط الحاوية في الشاشات الأكبر */
+}
+
+    @media (min-width: 768px) {
+        .app-container {
+            height: 90vh;
+            border-radius: 30px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .screen {
+            padding: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        h2 {
+            font-size: 22px;
+        }
+
+        p {
+            font-size: 14px;
+        }
+
+        .input-group input, .btn-primary, .btn-google {
+            padding: 12px 14px;
+            font-size: 14px;
+        }
+
+        .otp-input {
+            width: 40px;
+            height: 40px;
+            font-size: 16px;
+        }
+    }
+
+
+/* الشاشات */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start; /* لضمان بدء المحتوى من الأعلى */
+    background: white;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1; /* لجعل المحتوى يملأ المساحة المتاحة */
+}
+
+.screen.active {
+    transform: translateX(0);
+    z-index: 2;
+    display: flex; /* لضمان أن الشاشة النشطة تستخدم flexbox */
+}
+
+/* شاشة البداية */
+#splash-screen {
+    background-color: white;
+    justify-content: center;
+    align-items: center;
+    transform: translateX(0);
+}
+
+.logo-splash {
+    width: 180px;
+    margin-bottom: 20px;
+}
+
+.loader {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--gray-light);
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* العناصر المشتركة */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.logo-header {
+    width: 120px;
+}
+
+.logo-mid {
+    width: 100px;
+    margin: 0 auto 30px;
+    display: block;
+    align-self: center;
+}
+
+h1, h2 {
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    font-weight: 700;
+    width: 100%;
+}
+
+p {
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    max-width: 300px; /* تحديد عرض أقصى للنصوص الطويلة */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* النماذج والمدخلات */
+.input-group {
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: 300px; /* تحديد عرض أقصى للمدخلات */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+    text-align: right; /* ليتناسب مع اتجاه RTL */
+}
+
+.input-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-group input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(26, 77, 62, 0.1);
+}
+
+/* الأزرار */
+.btn-primary {
+    width: 100%;
+    max-width: 300px; /* تحديد عرض أقصى للأزرار */
+    padding: 16px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-primary:hover {
+    background-color: #133a2f;
+}
+
+.btn-google {
+    width: 100%;
+    max-width: 300px; /* تحديد عرض أقصى للأزرار */
+    padding: 14px;
+    background-color: white;
+    border: 1.5px solid var(--gray-medium);
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.btn-google img {
+    width: 20px;
+}
+
+/* الروابط والفواصل */
+.forgot-password {
+    text-align: right; /* ليتناسب مع اتجاه RTL */
+    margin-bottom: 20px;
+    max-width: 300px; /* تحديد عرض أقصى للروابط */
+}
+
+.forgot-password a, .footer-link a, .resend-code a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.divider {
+    text-align: center;
+    margin: 25px auto;
+    position: relative;
+    color: #999;
+    max-width: 300px; /* تحديد عرض أقصى للفاصل */
+}
+
+.divider::before, .divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 40%;
+    height: 1px;
+    background-color: var(--gray-medium);
+}
+
+.divider::before { left: 0; }
+.divider::after { right: 0; }
+
+.footer-link {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+    width: 100%;
+    max-width: 300px; /* تحديد عرض أقصى للروابط */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* زر الرجوع */
+.back-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: var(--gray-light);
+    cursor: pointer;
+    margin-bottom: 20px;
+    align-self: flex-start; /* ليكون زر الرجوع في بداية الشاشة */
+    margin-right: auto; /* لدفعه إلى أقصى اليمين في RTL */
+    margin-left: 0; /* لضمان عدم وجود هامش يسار */
+}
+
+.back-btn img {
+    width: 20px;
+}
+
+/* OTP Inputs */
+.otp-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 30px;
+    direction: ltr;
+    max-width: 300px; /* تحديد عرض أقصى لمدخلات OTP */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.otp-input {
+    width: 45px;
+    height: 45px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 700;
+    border: 1.5px solid var(--gray-medium);
+    border-radius: 10px;
+    outline: none;
+    flex-grow: 1; /* لجعل المدخلات تتمدد بالتساوي */
+}
+
+.otp-input:focus {
+    border-color: var(--primary-color);
+}
+
+.resend-code {
+    text-align: center;
+    margin-top: 20px;
+    width: 100%;
+    max-width: 300px; /* تحديد عرض أقصى للروابط */
+    margin-left: auto;
+    margin-right: auto;
+}
