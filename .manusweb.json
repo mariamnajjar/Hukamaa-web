@@ -1,0 +1,11 @@
+{
+  "name": "Hukamaa Web",
+  "description": "تطبيق حكماء - منصة رعاية صحية تفاعلية",
+  "homepage": "./index.html",
+  "buildCommand": "echo 'Static site'",
+  "startCommand": "python3 -m http.server 3000",
+  "env": {
+    "VITE_APP_TITLE": "Hukamaa - حكماء",
+    "VITE_APP_DESCRIPTION": "تطبيق حكماء للرعاية الصحية"
+  }
+}
